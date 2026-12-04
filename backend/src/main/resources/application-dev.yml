@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:${java.io.tmpdir}/nova-chat-dev;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:c29tZS1sb25nLXJhbmRvbS1iYXNlNjQtc2VjcmV0LWtleS0zMi1ieXRlcw==}
