@@ -11,7 +11,7 @@ export default function Home() {
           </Link>
           <nav className="landing-nav-links" aria-label="Main navigation">
             <a href="#about">About</a>
-            <Link className="landing-signin" href="/glass-iris.html">Sign in</Link>
+            <Link className="landing-signin" href="/chat">Sign in</Link>
           </nav>
         </header>
 
@@ -23,7 +23,7 @@ export default function Home() {
               Ask questions, explore ideas, and get thoughtful help - one conversation at a time.
             </p>
             <div className="landing-actions">
-              <Link className="landing-cta" href="/glass-iris.html">
+              <Link className="landing-cta" href="/chat">
                 Start chatting <span aria-hidden="true">&rarr;</span>
               </Link>
               <span className="landing-note">Sign in or create an account to begin.</span>
