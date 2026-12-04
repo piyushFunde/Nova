@@ -1,21 +1,23 @@
-# Glass Iris
+# Nova Chat
 
-A single-file personal-finance assistant dashboard in [public/glass-iris.html](./public/glass-iris.html). The page contains its HTML, CSS, and vanilla JavaScript; it has no frontend framework or build step. The orb is rendered and animated on a canvas, so the page does not depend on a remote video asset.
+A minimal AI chat interface backed by the Spring API. It supports account registration and sign-in, saved conversations, and AI responses.
 
-## Open the dashboard
+## Run locally
 
-- Open `public/glass-iris.html` directly in a browser for the standalone UI.
-- Or run `npm run dev` and open [http://localhost:3000](http://localhost:3000); the app root redirects to the standalone page.
+1. Start a PostgreSQL database and configure the required backend environment variables from [backend/.env.example](./backend/.env.example). Java does not load `.env` files automatically.
+2. Start the API:
 
-The composer, quick actions, menus, voice input (where supported), search, and conversation list are interactive. This dashboard is currently a UI prototype: new prompts are added to the on-page recent list and are not sent to the Spring API or saved between reloads.
+   ```powershell
+   Set-Location backend
+   mvn spring-boot:run
+   ```
 
-## Existing API
+3. In a separate terminal, start the frontend:
 
-The separate `backend/` folder contains a Spring Boot API for JWT authentication, PostgreSQL conversation storage, and OpenAI responses. It is not connected to the standalone dashboard yet. To run it, configure the variables in [backend/.env.example](./backend/.env.example) in your shell or environment manager (`.env` files are not loaded automatically), then run:
+   ```powershell
+   npm run dev
+   ```
 
-```powershell
-Set-Location backend
-mvn spring-boot:run
-```
+4. Open [http://localhost:3000](http://localhost:3000) and create an account.
 
-The API requires a PostgreSQL database (Supabase PostgreSQL is supported), a Base64-encoded `JWT_SECRET`, and `OPENAI_API_KEY`. See the backend environment template for the full list.
+The backend needs PostgreSQL, a Base64-encoded `JWT_SECRET`, and an `OPENAI_API_KEY`. The frontend proxies `/api` requests to `http://localhost:8080` by default; set `BACKEND_API_URL` in the frontend environment to use a different backend URL. See [.env.example](./.env.example).

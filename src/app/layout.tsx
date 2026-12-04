@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Glass Iris - AI Assistant",
-  description: "Your personal finance assistant dashboard.",
+  title: "Nova - AI Chat",
+  description: "A simple space to ask questions, explore ideas, and chat with AI.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
