@@ -7,6 +7,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -17,6 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class ChatService {
+    private static final Logger log = LoggerFactory.getLogger(ChatService.class);
     private final ConversationRepository conversations;
     private final MessageRepository messages;
     private final RestClient restClient;
@@ -27,13 +30,17 @@ public class ChatService {
             ConversationRepository conversations,
             MessageRepository messages,
             RestClient.Builder restClientBuilder,
+            @Value("${app.openai.base-url}") String baseUrl,
             @Value("${app.openai.api-key}") String apiKey,
             @Value("${app.openai.model}") String model) {
         this.conversations = conversations;
         this.messages = messages;
-        this.restClient = restClientBuilder.baseUrl("https://api.openai.com/v1").build();
-        this.apiKey = apiKey;
-        this.model = model;
+        String normalizedBaseUrl = baseUrl == null || baseUrl.isBlank()
+                ? "https://api.openai.com/v1"
+                : baseUrl.trim().replaceAll("/+$", "");
+        this.restClient = restClientBuilder.baseUrl(normalizedBaseUrl).build();
+        this.apiKey = apiKey == null ? "" : apiKey.trim().replaceAll("^[\"']|[\"']$", "");
+        this.model = model == null || model.isBlank() ? "gpt-4o-mini" : model.trim();
     }
 
     @Transactional
@@ -77,7 +84,10 @@ public class ChatService {
             }
             answer = response.choices().get(0).message().content().trim();
         } catch (RestClientResponseException exception) {
-            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "AI provider request failed");
+            log.warn("OpenAI API error: status={} body={}", exception.getStatusCode(), exception.getResponseBodyAsString());
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_GATEWAY,
+                    "AI provider request failed (" + exception.getStatusCode().value() + "): " + exception.getStatusText());
         }
 
         Message assistantMessage = messages.save(new Message(conversation, "assistant", answer));

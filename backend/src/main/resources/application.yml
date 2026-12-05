@@ -4,6 +4,8 @@ server:
     include-message: always
 
 spring:
+  config:
+    import: optional:file:.env[.properties],optional:file:backend/.env[.properties]
   datasource:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/chatbot}
     username: ${DATABASE_USERNAME:postgres}
@@ -24,5 +26,6 @@ app:
   cors:
     allowed-origin: ${FRONTEND_ORIGIN:http://localhost:3000}
   openai:
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
     api-key: ${OPENAI_API_KEY:}
     model: ${OPENAI_MODEL:gpt-4o-mini}
