@@ -109,6 +109,7 @@ class node_authapi,node_jwt,node_jwtfilter,node_security,node_database toneAmber
 class node_conversationapi,node_chatservice toneMint
 class node_userentity,node_userrepo,node_conversationentity,node_conversationrepo,node_messageentity,node_messagerepo toneRose
 class node_visitor,node_provider toneIndigo
+```
 ## Pages & Routes
 
 - `/` — Product landing page (`Nova`)
@@ -116,7 +117,6 @@ class node_visitor,node_provider toneIndigo
 - `/pricing` — Starter, Pro, and Team plans
 - `/faq` — Interactive frequently asked questions
 - `/chat` — Authenticated AI chat workspace
-```
 
 ## Run Locally (Quick Dev Mode)
 
