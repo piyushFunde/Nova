@@ -23,7 +23,7 @@ export default function ChatPage() {
 
   if (rawSession === EMPTY_SERVER_SNAPSHOT) {
     return (
-      <div className="min-h-screen bg-[#101014] text-[#9a98a5] grid place-items-center text-xs">
+      <div className="min-h-screen bg-[#0c0c0c] text-[#9e9e9e] grid place-items-center text-xs">
         Loading Nova...
       </div>
     );
