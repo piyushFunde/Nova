@@ -116,6 +116,7 @@ class node_visitor,node_provider toneIndigo
 - `/pricing` — Starter, Pro, and Team plans
 - `/faq` — Interactive frequently asked questions
 - `/chat` — Authenticated AI chat workspace
+```
 
 ## Run Locally (Quick Dev Mode)
 
