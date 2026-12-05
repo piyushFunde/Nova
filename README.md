@@ -46,3 +46,13 @@ mvn spring-boot:run
 ```
 
 The frontend proxies `/api/*` requests to `http://localhost:8080` by default; set `BACKEND_API_URL` in [.env.example](./.env.example) to override the backend URL.
+
+## Deploy
+
+1. **Backend (Render)**:
+   - Create a new **Blueprint** or **Web Service** on [render.com](https://render.com) connected to this GitHub repo (uses [render.yaml](./render.yaml) and [backend/Dockerfile](./backend/Dockerfile)).
+   - Set `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, `JWT_SECRET`, `FRONTEND_ORIGIN` (your Vercel URL), and `OPENAI_API_KEY` in Render's Environment settings.
+2. **Frontend (Vercel)**:
+   - Import this GitHub repo on [vercel.com](https://vercel.com).
+   - Set `BACKEND_API_URL` to your deployed Render backend URL (e.g. `https://nova-chatbot-api.onrender.com`).
+
